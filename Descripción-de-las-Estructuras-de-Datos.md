@@ -7,6 +7,7 @@ Cuando el usuario decide correr el código que tiene preparado con el botón "ru
 ```("tipo_de_dato_de_variable1 nombre_de_variable1 = valor_de_variable1", "tipo_de_dato_de_variable2 nombre_de_variable2 = valor_de_variable2", ..., "tipo_de_dato_de_variablen nombre_de_variablen = valor_de_variablen")```
 
 Un ejemplo de un output real del ide sería
+
 ```("int hola = 55", "float helados = 9.72", "long hielo = 9000")```
 
 Luego, el formato esperado por el server es un formato json, partiendo de un modelo predeterminado:
@@ -25,4 +26,4 @@ Donde este recorre cada QString que está presente en el QStringList, y utiliza 
 
 Y este json una vez que tiene todas las variables creadas por el usuario en el ide, está listo para ser mandado por el socket y ser trabajado por el servidor.
 
-##Facade
+## Facade

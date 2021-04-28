@@ -1,4 +1,6 @@
-Adapter: 
+# Descripción de las estructuras de datos desarrolladas:
+
+##Adapter: 
 Cuando el usuario decide correr el código que tiene preparado con el botón "run", se generaba un QStringList con un formato incompatible con el input que espera el server, por lo que se implementó un adapter que tenía el objetivo de convertir el output generado por el ide, en un formato json que fuera legible por el server para poder posteriormente ser procesado y trabajado por el server. El QstringList generado presentaba los inputs del usuario de una manera compacta y muy al grano;
 
 ("tipo_de_dato_de_variable1 nombre_de_variable1 = valor_de_variable1", "tipo_de_dato_de_variable2 nombre_de_variable2 = valor_de_variable2", ..., "tipo_de_dato_de_variablen nombre_de_variablen = valor_de_variablen")
@@ -21,4 +23,4 @@ j[name.toStdString()] = {{"type", type.toStdString()}, {"value", value.toStdStri
 
 Y este json una vez que tiene todas las variables creadas por el usuario en el ide, está listo para ser mandado por el socket y ser trabajado por el servidor.
 
-Facade
+##Facade

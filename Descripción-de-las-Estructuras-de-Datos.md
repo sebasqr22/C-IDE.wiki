@@ -4,7 +4,7 @@
 
 Cuando el usuario decide correr el código que tiene preparado con el botón "run", se generaba un QStringList con un formato incompatible con el input que espera el server, por lo que se implementó un adapter que tenía el objetivo de convertir el output generado por el ide, en un formato json que fuera legible por el server para poder posteriormente ser procesado y trabajado por el server. El QstringList generado presentaba los inputs del usuario de una manera compacta y muy al grano;
 
-```("tipo_de_dato_de_variable1 nombre_de_variable1 = valor_de_variable1", "tipo_de_dato_de_variable2 nombre_de_variable2 = valor_de_variable2", ..., "tipo_de_dato_de_variablen nombre_de_variablen = valor_de_variablen")```
+```("tipo_de_dato_de_variable1 nombre_de_variable1 = valor_de_variable1", "tipo_de_dato_de_variable2 nombre_de_variable2 = valor_de_variable2", ... , "tipo_de_dato_de_variablen nombre_de_variablen = valor_de_variablen")```
 
 Un ejemplo de un output real del ide sería
 
@@ -27,4 +27,4 @@ Donde este recorre cada QString que está presente en el QStringList, y utiliza 
 Y este json una vez que tiene todas las variables creadas por el usuario en el ide, está listo para ser mandado por el socket y ser trabajado por el servidor.
 
 ## Facade
-El IDE en sí es un facade, donde los procesos de lectura del código creado por el usuario, 
+El IDE en sí es un facade, donde todos los procesos de lectura del código creado por el usuario, y su posterior análisis son trabajados internamente. Lo único con el usuario interactúa es el ide para escribir código, y el botón "run". El análisis del código, las operaciones que ocurren y la comunicación con el server, todos ocurren, pero lo único mostrado al usuario es la información relevante en la terminal, en el logger y el RAM live view, de tal manera que los demás procesos son invisibles si no se puede ver el código fuente. 

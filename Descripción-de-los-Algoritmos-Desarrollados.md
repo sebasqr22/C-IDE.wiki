@@ -72,3 +72,5 @@ Una vez que todas las variables hayan sido almacenadas en alguna dirección de m
 
 7. ### Garbage collector
 Cada cierto tiempo que una variable no se llama, o es borrada de la petición pasada de C!, el lado de server ejecutará un "garbage collector" que se coloca en la dirección de memoria de la variable que se va a borrar, y se manda esa dirección a una lista auxiliar, para almacenar cuántos bytes de memoria hay presentes ahí (el cual es igual a la cantidad de memoria que la variable utilizaba). Esta memoria "liberada" se puede reutilizar si se puede almacenar una variable que necesita la misma cantidad de memoria que él o menos. Si hay que almacenar una variable nueva, y existe un campo de memoria reutilizable en la lista auxiliar donde sí cabe, este siempre será favorecido sobre ser almacenado más adelante en el offset más reciente de ptr.
+
+**[<-- MENU](https://github.com/sebasqr22/C-IDE/wiki/Men%C3%BA)**

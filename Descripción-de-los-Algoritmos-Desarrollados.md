@@ -34,3 +34,13 @@ Se procederá a verificar si una variable es igual a _null_. De ser esto verdade
 
 5. ### Creación del JSON
 Se procederá a utilizar un adapter para el formato JSON. Se validará cada variable y con un _for loop_ y utilizando la biblioteca de [nlohmann](https://github.com/nlohmann/json), para hacer el _parse_ del JSON. El objeto será enviando al server en el siguiente formato: `{\" num1 \":{\"memory\":4,\"type\":\"int\",\"value\":\" 34\"},\" num2 \":{\"memory\":4,\"type\":\"int\",\"value\":\"102\"},\" num3 \":{\"memory\":4,\"type\":\"float\",\"value\":\" 345.44\"},\" num4 \":{\"memory\":4,\"type\":\"float\",\"value\":\"690.88\"},\" num5 \":{\"memory\":4,\"type\":\"int\",\"value\":\"136\"},\" num6 \":{\"memory\":8,\"type\":\"double\",\"value\":\"-29000.1\"}}`
+
+6. ### Lectura de las peticiones de C!, y su procesamiento
+Cuando se corre mserver.cpp, este preguntará por cuánta memoria en bytes se desea apartar para ser utilizado por el server y luego preguntará por el socket en que se desea escuchar. El server se conectará al socket indicado y se queda esperando peticiones que son enviados por C!.
+
+C! manda peticiones con un formato json, y estas incluyen los nombres de las variables, el tipo de dato que son, sus valores y la cantidad de memoria que se necesita para almacenarlos.
+
+Server toma este json, y lo serializa en un string. Este string es analizado por server para almacenar cada variable en el bloque de memoria que fue apartado para server al inicio.
+
+El string es leído caracter por caracter hasta encontrar la apertura de una nueva variable, donde se extrae el valor de la variable, y es almacenado en un string llamado name. Como el nombre de las variables es lo único que cambia un 100% del tiempo, se puede utilizar el name que se acaba de sacar para obtener las otras 3 características de una manera más simple.
+

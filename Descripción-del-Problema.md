@@ -18,3 +18,5 @@ Este IDE también presenta algunas características importantes, entre ellas se 
 * _RAM LIVE VIEW_, sección que permite visualizar información sobre las variables
 
 Además, una vez se ejecuta el código, este envía un objeto de tipo JSON a un servidor, el cual se encargará de almacenar las variables creadas por el usuario. Las variables de almacenarán en memoria mendiante el uso de _**MALLOCS**_, los cuales se almacenarán depediendo de su tamaño predefino en _bytes_. [(Visualizar mserver.cpp)](https://github.com/sebasqr22/C-IDE/blob/main/untitled/mserver.cpp)
+
+**[<-- MENU](https://github.com/sebasqr22/C-IDE/wiki/Men%C3%BA)**

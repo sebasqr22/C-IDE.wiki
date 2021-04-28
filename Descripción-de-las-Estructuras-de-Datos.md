@@ -6,7 +6,7 @@ Cuando el usuario decide correr el código que tiene preparado con el botón **_
 
 ```("tipo_de_dato_de_variable1 nombre_de_variable1 = valor_de_variable1", "tipo_de_dato_de_variable2 nombre_de_variable2 = valor_de_variable2", ... , "tipo_de_dato_de_variablen nombre_de_variablen = valor_de_variablen")```
 
-Un ejemplo de un output real del ide sería
+Un ejemplo de un output real del IDE sería
 
 ```("int hola = 55", "float helados = 9.72", "long hielo = 9000")```
 

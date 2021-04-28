@@ -21,3 +21,7 @@ Mediante el método **_[contains](https://doc.qt.io/qt-5/qstring.html#contains)_
 
 * **Caso no hay operación matemática:**
 Aquí pueden ocurrir dos casos. Cuando se referencia el valor de otro objeto, se procederá a buscar su valor en la lista de resultados y se almacenará en la lista de resultados. En caso de ser un simple número, se procederá directamente a guardar la variable en la lista de resultados.
+
+Después se procederá a almacenar los chars. Ya que estos son un caracter único, se procedera a validar si se debe buscar un equivalente en la lista de resultados o si se almacena directamente a la lista.
+
+Finalizada esta parte

@@ -6,3 +6,6 @@ Para crear la interfaz gráfica en el ambiente de Linux, se utilizó la herramie
 
 ## Lectura del código de C!
 Cabe resaltar que para que el usuario pueda escribir el código de C!, se utlizó la herramienta de _[Text Edit](https://doc.qt.io/qt-5/qtextedit.html)_. Una vez se presiona el botón _RUN_, se procede a revisar el código en diferentes fases.
+
+1. ### Visualizador de errores
+Se comienza por revisar los puntos y comas. Todo el código es almacenado en un _[QString](https://doc.qt.io/qt-5/qstring.html)_. Este tipo de dato es muy similar a un _string_ común; sin embargo, este posee muchos más métodos. El algoritmo revisa que, al leer un punto y coma, se encuentre una variable definida. En caso de encontrar los símbolos que definen una estructura, se procederá a revisar que la estructura se encuentre correctamente cerrada

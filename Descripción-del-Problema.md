@@ -7,6 +7,8 @@ Para el proyecto #1 del curso _**Algortimos y Estructuras de Datos II**_, se dec
 * Permite tener un _scope_ que determina la privacidad de algunas variables
 
 
+
+
 Este IDE también presenta algunas características importantes, entre ellas se encuentran:
 
 * Cuenta con sección para escribir código

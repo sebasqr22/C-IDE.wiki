@@ -1,3 +1,1 @@
-# Hola
-## fds
-### dsf
+# Hola, bienvenido a la Wiki de C! IDE...

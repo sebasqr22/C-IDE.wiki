@@ -38,14 +38,37 @@ Se procederá a verificar si una variable es igual a _null_. De ser esto verdade
 5. ### Creación del JSON
 Se procederá a utilizar un adapter para el formato JSON. Se validará cada variable y con un _for loop_ y utilizando la biblioteca de [nlohmann](https://github.com/nlohmann/json), para hacer el _parse_ del JSON. El objeto será enviando al server en el siguiente formato: 
 
-```{\" num1 \":{\"memory\":4,\"type\":\"int\",\"value\":\" 34\"},\" num2 \":{\"memory\":4,\"type\":\"int\",\"value\":\"102\"},\" num3 \":{\"memory\":4,\"type\":\"float\",\"value\":\" 345.44\"},\" num4 \":{\"memory\":4,\"type\":\"float\",\"value\":\"690.88\"},\" num5 \":{\"memory\":4,\"type\":\"int\",\"value\":\"136\"},\" num6 \":{\"memory\":8,\"type\":\"double\",\"value\":\"-29000.1\"}}```
+```
+{\" num1 \":{\"memory\":4,\"type\":\"int\",\"value\":\" 34\"},\" num2 \":{\"memory\":4,\"type\":\"int\",\"value\":\"102\"},\" num3 \":{\"memory\":4,\"type\":\"float\",\"value\":\" 345.44\"},\" num4 \":{\"memory\":4,\"type\":\"float\",\"value\":\"690.88\"},\" num5 \":{\"memory\":4,\"type\":\"int\",\"value\":\"136\"},\" num6 \":{\"memory\":8,\"type\":\"double\",\"value\":\"-29000.1\"}}
+```
 
 6. ### Lectura de las peticiones de C!, y su procesamiento
-Cuando se corre mserver.cpp, este preguntará por cuánta memoria en bytes se desea apartar para ser utilizado por el server y luego preguntará por el socket en que se desea escuchar. El server se conectará al socket indicado y se queda esperando peticiones que son enviados por C!.
+Cuando se corre mserver.cpp, este preguntará por cuánta memoria en bytes se desea apartar para ser utilizado por el server y luego preguntará por el socket en que se desea escuchar. El server se conectará al socket indicado y se queda esperando peticiones que son enviados por C!. Se define además un puntero al inicio del bloque de memoria apartado, llamado ptr.
 
 C! manda peticiones con un formato json, y estas incluyen los nombres de las variables, el tipo de dato que son, sus valores y la cantidad de memoria que se necesita para almacenarlos.
 
 Server toma este json, y lo serializa en un string. Este string es analizado por server para almacenar cada variable en el bloque de memoria que fue apartado para server al inicio.
 
-El string es leído caracter por caracter hasta encontrar la apertura de una nueva variable, donde se extrae el valor de la variable, y es almacenado en un string llamado name. Como el nombre de las variables es lo único que cambia un 100% del tiempo, se puede utilizar el name que se acaba de sacar para obtener las otras 3 características de una manera más simple.
+El string es leído caracter por caracter hasta encontrar la apertura de una nueva variable, donde se extrae el valor de la variable, y es almacenado en un string llamado name. Como el nombre de las variables es lo único que cambia un 100% del tiempo, se puede utilizar el name que se acaba de sacar para obtener las otras 3 características de una manera más simple. Utilizando las propiedades de los json, con los siguientes 3 comandos, se puede extraer el resto de la información:
+```
+json j;
+j[name]["type"]
+j[name]["value"]
+j[name]["memory"]
+```
+Corriendo estos 3 comandos para cada variable nos da toda la información del json. 
+Cada vez que se obtienen estos valores, se crea un puntero temporal del tipo respectivo de dato con que se trabaja, y este apunta al primer lugar libre dentro de la memoria del server. Se almacena el valor de la variable en ese lugar de memoria, y a una variable llamado offset se le suma el valor de la cantidad de memoria que esa variable necesita. Para accesar el primer lugar libre de la memoria, se utilizan los offsets el puntero inicial,
+```
+(ptr + offset)
+```
 
+Luego, se agrega esa dirección de memoria dentro de la sección del json, esto para posteriormente ser mostrado en el RAM Live view.
+```
+j[name]["address"] = (*int)(ptr + offset)
+```
+Se utiza (*int) para simplificar aspectos de visualización de la dirección de memoria, puesto que el caso base de ptr es guardado como un char *.
+
+Una vez que todas las variables hayan sido almacenadas en alguna dirección de memoria, este json se manda de vuelta a C!, para que C! lo procese y muestre las direcciones de memoria de cada variable en el RAM live view. 
+
+7. ### Garbage collector
+Cada cierto tiempo que una variable no se llama, o es borrada de la petición pasada de C!, el lado de server ejecutará un "garbage collector" que se coloca en la dirección de memoria de la variable que se va a borrar, y se manda esa dirección a una lista auxiliar, para almacenar cuántos bytes de memoria hay presentes ahí (el cual es igual a la cantidad de memoria que la variable utilizaba). Esta memoria "liberada" se puede reutilizar si se puede almacenar una variable que necesita la misma cantidad de memoria que él o menos. Si hay que almacenar una variable nueva, y existe un campo de memoria reutilizable en la lista auxiliar donde sí cabe, este siempre será favorecido sobre ser almacenado más adelante en el offset más reciente de ptr.

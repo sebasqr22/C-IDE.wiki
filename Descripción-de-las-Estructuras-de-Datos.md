@@ -21,3 +21,4 @@ j[name.toStdString()] = {{"type", type.toStdString()}, {"value", value.toStdStri
 
 Y este json una vez que tiene todas las variables creadas por el usuario en el ide, está listo para ser mandado por el socket y ser trabajado por el servidor.
 
+Facade

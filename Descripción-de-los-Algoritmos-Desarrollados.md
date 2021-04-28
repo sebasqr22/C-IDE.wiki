@@ -1,21 +1,21 @@
 * # Implementación del IDE
 ## Creación de la interfaz gráfica
 
-Se utilizará el siguiente código como ejemplo: `int num1 = 34;
-int num2 = num1 + 68;
+Se utilizará el siguiente código como ejemplo: 
+`int num1 = 34;`
+`int num2 = num1 + 68;`
 
-float num3 = 345.44;
+`float num3 = 345.44;`
 
-{
-float num4 = num3 * 2;
-int num5 = num1 + num2;
-}
+`{`
+`float num4 = num3 * 2;`
+`int num5 = num1 + num2;`
+`}`
 
-print("num 5 =");
-print(num5);
+`print("num 5 =");`
+`print(num5);`
 
-double num6 = 35654.546 - 64654.6;
-`
+`double num6 = 35654.546 - 64654.6;`
 
 Para crear la interfaz gráfica en el ambiente de Linux, se utilizó la herramienta **_[QT Creator](https://www.qt.io/)_**. 
 

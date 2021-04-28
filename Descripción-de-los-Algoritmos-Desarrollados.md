@@ -32,10 +32,12 @@ Finalizada esta parte, se procederá a anlizar el contenido de las estructuras. 
 
 4. ### Revisión final
 Se procederá a verificar si una variable es igual a _null_. De ser esto verdadero, se mostrará un mensaje de alerta en la sección de _**logger**_. La lista de resultados será visible de la siguiente manera como ejemplo: 
+
 ```("int num1 = 34", "int num2 =102", "float num3 = 345.44", "double num6 =-29000.1", "int num5 =136", "float num4 =690.88")```
 
 5. ### Creación del JSON
 Se procederá a utilizar un adapter para el formato JSON. Se validará cada variable y con un _for loop_ y utilizando la biblioteca de [nlohmann](https://github.com/nlohmann/json), para hacer el _parse_ del JSON. El objeto será enviando al server en el siguiente formato: 
+
 ```{\" num1 \":{\"memory\":4,\"type\":\"int\",\"value\":\" 34\"},\" num2 \":{\"memory\":4,\"type\":\"int\",\"value\":\"102\"},\" num3 \":{\"memory\":4,\"type\":\"float\",\"value\":\" 345.44\"},\" num4 \":{\"memory\":4,\"type\":\"float\",\"value\":\"690.88\"},\" num5 \":{\"memory\":4,\"type\":\"int\",\"value\":\"136\"},\" num6 \":{\"memory\":8,\"type\":\"double\",\"value\":\"-29000.1\"}}```
 
 6. ### Lectura de las peticiones de C!, y su procesamiento

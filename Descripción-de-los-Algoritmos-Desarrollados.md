@@ -1,4 +1,4 @@
-# Implementación del IDE
+* # Implementación del IDE
 ## Creación de la interfaz gráfica
 
 Para crear la interfaz gráfica en el ambiente de Linux, se utilizó la herramienta **_[QT Creator](https://www.qt.io/)_**. 

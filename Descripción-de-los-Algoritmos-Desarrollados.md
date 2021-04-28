@@ -1,6 +1,22 @@
 * # Implementación del IDE
 ## Creación de la interfaz gráfica
 
+Se utilizará el siguiente código como ejemplo: `int num1 = 34;
+int num2 = num1 + 68;
+
+float num3 = 345.44;
+
+{
+float num4 = num3 * 2;
+int num5 = num1 + num2;
+}
+
+print("num 5 =");
+print(num5);
+
+double num6 = 35654.546 - 64654.6;
+`
+
 Para crear la interfaz gráfica en el ambiente de Linux, se utilizó la herramienta **_[QT Creator](https://www.qt.io/)_**. 
 
 
@@ -24,4 +40,7 @@ Aquí pueden ocurrir dos casos. Cuando se referencia el valor de otro objeto, se
 
 Después se procederá a almacenar los chars. Ya que estos son un caracter único, se procedera a validar si se debe buscar un equivalente en la lista de resultados o si se almacena directamente a la lista.
 
-Finalizada esta parte
+Finalizada esta parte, se procederá a anlizar el contenido de las estructuras. Se añadirá una segunda lista de resultados que contiene los resultados de las varibales anteriormente analizadas, esto porque el _scope_ solo permite ver variables fuera de él pero nadie más puede accesarlas. En caso de realizarse una operación con otra variable, se verificará que esta no pertenezca a otro _scope_. 
+
+4. ### Revisión final
+Se procederá a verificar si una variable es igual a _null_. De ser esto verdadero, se mostrará un mensaje de alerta en la sección de _**logger**_. La lista de resultados será visible de la siguiente manera como ejemplo: 

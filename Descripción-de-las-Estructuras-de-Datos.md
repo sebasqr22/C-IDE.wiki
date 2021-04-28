@@ -27,3 +27,4 @@ Donde este recorre cada QString que está presente en el QStringList, y utiliza 
 Y este json una vez que tiene todas las variables creadas por el usuario en el ide, está listo para ser mandado por el socket y ser trabajado por el servidor.
 
 ## Facade
+El IDE en sí es un facade, donde los procesos de lectura del código creado por el usuario, 

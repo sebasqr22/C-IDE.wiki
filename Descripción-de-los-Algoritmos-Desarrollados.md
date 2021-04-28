@@ -1,6 +1,7 @@
 * # Implementación del IDE
 Se utilizará el siguiente código como ejemplo: 
-`int num1 = 34; int num2 = num1 + 68; float num3 = 345.44; {float num4 = num3 * 2; int num5 = num1 + num2;} print("num 5 ="); print(num5); double num6 = 35654.546 - 64654.6;`
+
+```int num1 = 34; int num2 = num1 + 68; float num3 = 345.44; {float num4 = num3 * 2; int num5 = num1 + num2;} print("num 5 ="); print(num5); double num6 = 35654.546 - 64654.6;```
 
 ## Creación de la interfaz gráfica
 
@@ -30,10 +31,12 @@ Después se procederá a almacenar los chars. Ya que estos son un caracter únic
 Finalizada esta parte, se procederá a anlizar el contenido de las estructuras. Se añadirá una segunda lista de resultados que contiene los resultados de las varibales anteriormente analizadas, esto porque el _scope_ solo permite ver variables fuera de él pero nadie más puede accesarlas. En caso de realizarse una operación con otra variable, se verificará que esta no pertenezca a otro _scope_. 
 
 4. ### Revisión final
-Se procederá a verificar si una variable es igual a _null_. De ser esto verdadero, se mostrará un mensaje de alerta en la sección de _**logger**_. La lista de resultados será visible de la siguiente manera como ejemplo: `("int num1 = 34", "int num2 =102", "float num3 = 345.44", "double num6 =-29000.1", "int num5 =136", "float num4 =690.88")`
+Se procederá a verificar si una variable es igual a _null_. De ser esto verdadero, se mostrará un mensaje de alerta en la sección de _**logger**_. La lista de resultados será visible de la siguiente manera como ejemplo: 
+```("int num1 = 34", "int num2 =102", "float num3 = 345.44", "double num6 =-29000.1", "int num5 =136", "float num4 =690.88")```
 
 5. ### Creación del JSON
-Se procederá a utilizar un adapter para el formato JSON. Se validará cada variable y con un _for loop_ y utilizando la biblioteca de [nlohmann](https://github.com/nlohmann/json), para hacer el _parse_ del JSON. El objeto será enviando al server en el siguiente formato: `{\" num1 \":{\"memory\":4,\"type\":\"int\",\"value\":\" 34\"},\" num2 \":{\"memory\":4,\"type\":\"int\",\"value\":\"102\"},\" num3 \":{\"memory\":4,\"type\":\"float\",\"value\":\" 345.44\"},\" num4 \":{\"memory\":4,\"type\":\"float\",\"value\":\"690.88\"},\" num5 \":{\"memory\":4,\"type\":\"int\",\"value\":\"136\"},\" num6 \":{\"memory\":8,\"type\":\"double\",\"value\":\"-29000.1\"}}`
+Se procederá a utilizar un adapter para el formato JSON. Se validará cada variable y con un _for loop_ y utilizando la biblioteca de [nlohmann](https://github.com/nlohmann/json), para hacer el _parse_ del JSON. El objeto será enviando al server en el siguiente formato: 
+```{\" num1 \":{\"memory\":4,\"type\":\"int\",\"value\":\" 34\"},\" num2 \":{\"memory\":4,\"type\":\"int\",\"value\":\"102\"},\" num3 \":{\"memory\":4,\"type\":\"float\",\"value\":\" 345.44\"},\" num4 \":{\"memory\":4,\"type\":\"float\",\"value\":\"690.88\"},\" num5 \":{\"memory\":4,\"type\":\"int\",\"value\":\"136\"},\" num6 \":{\"memory\":8,\"type\":\"double\",\"value\":\"-29000.1\"}}```
 
 6. ### Lectura de las peticiones de C!, y su procesamiento
 Cuando se corre mserver.cpp, este preguntará por cuánta memoria en bytes se desea apartar para ser utilizado por el server y luego preguntará por el socket en que se desea escuchar. El server se conectará al socket indicado y se queda esperando peticiones que son enviados por C!.

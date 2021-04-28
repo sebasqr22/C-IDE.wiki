@@ -1,0 +1,1 @@
+[TEC - Ingeniería en Computadores](https://www.tec.ac.cr/programas-academicos/licenciatura-ingenieria-computadores)

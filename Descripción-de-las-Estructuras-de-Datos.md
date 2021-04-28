@@ -28,3 +28,5 @@ Y este JSON una vez que tiene todas las variables creadas por el usuario en el I
 
 ## Facade
 El IDE en sí es un facade, donde todos los procesos de lectura del código creado por el usuario, y su posterior análisis son trabajados internamente. Lo único con el usuario interactúa es el ide para escribir código, y el botón **_RUN_**. El análisis del código, las operaciones que ocurren y la comunicación con el _server_, todos ocurren, pero lo único mostrado al usuario es la información relevante en la terminal, en el _logger_ y el RAM LIVE VIEW, de tal manera que los demás procesos son invisibles si no se puede ver el código fuente. 
+
+**[<-- MENU](https://github.com/sebasqr22/C-IDE/wiki/Men%C3%BA)**
